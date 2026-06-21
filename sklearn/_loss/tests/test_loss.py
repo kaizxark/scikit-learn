@@ -1003,8 +1003,8 @@ def test_loss_intercept_only(loss, sample_weight):
         assert a.shape == tuple()  # scalar
         assert a.dtype == y_true.dtype
         assert_all_finite(a)
-        a == approx(opt.x, rel=1e-7)
-        grad.sum() == approx(0, abs=1e-12)
+        assert a == approx(opt.x, rel=1e-7)
+        assert grad.sum() == approx(0, abs=1e-12)
     else:
         # The constraint corresponds to sum(raw_prediction) = 0. Without it, we would
         # need to apply loss.symmetrize_raw_prediction to opt.x before comparing.
